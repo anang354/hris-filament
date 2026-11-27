@@ -1,0 +1,20 @@
+use Spatie\Permission\Models\Permission;
+Permission::findOrCreate('page_WebsiteSetting', 'web');
+exit
+use Spatie\Permission\Models\Permission;
+Permission::where('name', 'page_WebsiteSetting')->delete();
+exit;
+$c = new \App\Models\Contract;
+$c->all();
+$d = new \App\Models\ContractSetting;
+$d->firstOrFail();
+$d->firstOrFail()->select(['hr_name']);
+$d->firstOrFail()->select('hr_name');
+$d->select('hr_name')->firstOrFail();
+$d->select('hr_name', 'signatures')->firstOrFail();
+$c = new \App\Models\Contract;
+$c->all();
+exit
+$a  = new \App\Models\EmployeeSalaryHistory;
+$a->all();
+exit
