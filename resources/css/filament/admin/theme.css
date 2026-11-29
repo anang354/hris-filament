@@ -2,3 +2,15 @@
 
 @source '../../../../app/Filament/**/*';
 @source '../../../../resources/views/filament/**/*';
+
+
+html {
+  font-size: 14px; 
+}
+
+/* Sets font-size to 12px for 19-inch monitors (1366px/1280px) and smaller screens */
+@media screen and (max-width: 1366px) {
+  html {
+    font-size: 12px;
+  }
+}

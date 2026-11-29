@@ -21,8 +21,8 @@ class EmployeeInfolist
                         ImageEntry::make('photo')
                             ->label(__('employees.fields.photo'))
                             ->circular()
-                            ->imageWidth(320)
-                            ->imageHeight(320)
+                            ->imageWidth('100%')
+                            ->imageHeight('auto')
                             ->disk('public')
                             ->visibility('public')
                             ->defaultImageUrl(url('images/user.png')),
