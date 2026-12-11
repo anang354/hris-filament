@@ -104,13 +104,13 @@ class ContractSetting extends Page implements HasForms
                 ->label(__('contract-setting.buttons.save_setting'))
                 ->button()
                 ->action('save'),
-            // Action::make('review')
-            //     ->label('Preview Contract')
-            //     ->color('info')
-            //     ->icon('heroicon-o-document-magnifying-glass')
-            //     ->url(route('contract-settings-preview'))
-            //     ->openUrlInNewTab()
-            //     ->button(),
+            Action::make('review')
+                ->label('Preview Contract')
+                ->color('warning')
+                ->icon('heroicon-o-document-magnifying-glass')
+                ->url(fn() => \App\Models\WebsiteSetting::first()->select('logo')->exists() ? route('contract-settings-preview') : null)
+                ->openUrlInNewTab()
+                ->button(),
         ];
     }
     public function save(): void
