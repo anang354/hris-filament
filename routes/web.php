@@ -10,4 +10,5 @@ Route::get('/', function () {
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/admin/contract-setting/preview', [ContractController::class, 'preview'])->name('contract-settings-preview');
+    Route::get('/admin/contracts/{id}/print', [ContractController::class, 'print'])->name('contract-print');
 });

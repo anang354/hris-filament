@@ -116,10 +116,10 @@
     <p>No: 001/DSI-HRD/VI/2025</p>
   </div>
   {!! $contractSetting->contract_template !!}
-  {{-- <div class="date_sign">
+  <div class="date_sign">
     <p>Batam, {{ \Carbon\Carbon::parse($data['start_date'])->locale('id')->isoFormat('DD MMMM YYYY') }}</p>
-  </div> --}}
-  {{-- <table class="m-2" style="width: 100%">
+  </div>
+  <table class="m-2" style="width: 100%">
     <tr>
       <td class="text-center" style="width: 33%">
         <p>HR</p>
@@ -128,17 +128,19 @@
         <br>
         <br>
         <br>
-        <p>{{ $data['snapshot_metadata']['signatories']['hr']['name'] }}</p>
+        <p>{{ $contractSetting->hr_name }}</p>
       </td>
+      @foreach ($contractSetting->signatures as $signature)
       <td class="text-center" style="width: 33%">
-        <p>{{ $data['snapshot_metadata']['signatories']['sign1']['position'] }}</p>
+        <p>{{ $signature['name'] }}</p>
         <br>
         <br>
         <br>
         <br>
         <br>
-        <p>{{ $data['snapshot_metadata']['signatories']['sign1']['name'] }}</p>
-      </td>
+        <p>{{ $signature['position'] }}</p>
+      </td>        
+      @endforeach
       <td class="text-center" style="width: 33%">
         <p>Karyawan</p>
         <br>
@@ -146,10 +148,10 @@
         <br>
         <br>
         <br>
-        <p>{{ $data['employee']['name'] }}</p>
+        <p>{{ $data['employee_name'] }}</p>
       </td>
     </tr>
-  </table> --}}
+  </table>
 </body>
 
 </html>

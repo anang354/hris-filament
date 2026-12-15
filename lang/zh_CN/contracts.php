@@ -56,5 +56,9 @@ return [
         'active' => '有效',
         'expired' => '已过期',
         'terminated' => '已终止',
+    ],
+    'buttons' => [
+        'print' => '打印',
+        'preview' => '预览合同',
     ]
 ];

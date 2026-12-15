@@ -57,5 +57,9 @@ return [
         'active' => 'Active',
         'expired' => 'Expired',
         'terminated' => 'Terminated',
+    ],
+    'buttons' => [
+        'print' => 'Print',
+        'preview' => 'Preview Contract',
     ]
 ];

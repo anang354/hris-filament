@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Contracts\Tables;
 
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -73,6 +74,12 @@ class ContractsTable
                     ->options(\App\Enums\ContractType::class),
             ])
             ->recordActions([
+                Action::make('print')
+                    ->label(__('contracts.buttons.print'))
+                    ->icon('heroicon-o-printer')
+                    ->url(fn($record): string => route('contract-print', $record->id))
+                    ->openUrlInNewTab()
+                    ->color('success'),
                 EditAction::make(),
             ])
             ->toolbarActions([

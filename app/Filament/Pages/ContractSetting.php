@@ -25,7 +25,7 @@ class ContractSetting extends Page implements HasForms
 
     public static function canAccess(): bool
     {
-        return Auth::user()?->hasRole('super_admin') ?? false;
+        return Auth::user()?->hasRole(['super_admin', 'hr_recruitment']) ?? false;
     }
     public function getTitle(): string | Htmlable
     {
@@ -105,7 +105,7 @@ class ContractSetting extends Page implements HasForms
                 ->button()
                 ->action('save'),
             Action::make('review')
-                ->label('Preview Contract')
+                ->label(__('contracts.buttons.preview'))
                 ->color('warning')
                 ->icon('heroicon-o-document-magnifying-glass')
                 ->url(fn() => \App\Models\WebsiteSetting::first()->select('logo')->exists() ? route('contract-settings-preview') : null)
