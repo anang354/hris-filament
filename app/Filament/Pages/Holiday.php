@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use BackedEnum;
+use BezhanSalleh\FilamentShield\Traits\HasPageShield;
 use Filament\Actions\Action;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
@@ -23,13 +24,7 @@ class Holiday extends Page implements HasTable
 {
     protected string $view = 'filament.pages.holiday';
     protected static string|BackedEnum|null $navigationIcon = Heroicon::Calendar;
-    use InteractsWithTable;
-
-    public static function canAccess(): bool
-    {
-        // Cek apakah user memiliki role 'super_admin'
-        return Auth::user()?->hasRole('super_admin') ?? false;
-    }
+    use InteractsWithTable, HasPageShield;
     public function getTitle(): string | Htmlable
     {
         return __('holidays.model');

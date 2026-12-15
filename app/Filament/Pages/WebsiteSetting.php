@@ -5,6 +5,7 @@ namespace App\Filament\Pages;
 use App\Enums\Timezone;
 use App\Enums\WeekStartDay;
 use BackedEnum;
+use BezhanSalleh\FilamentShield\Traits\HasPageShield;
 use Filament\Actions\Action;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
@@ -24,12 +25,7 @@ class WebsiteSetting extends Page implements HasForms
 {
     protected string $view = 'filament.pages.website-setting';
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedGlobeAsiaAustralia;
-    use InteractsWithForms;
-    public static function canAccess(): bool
-    {
-        // Cek apakah user memiliki role 'super_admin'
-        return Auth::user()?->hasRole('super_admin') ?? false;
-    }
+    use InteractsWithForms, HasPageShield;
     public function getTitle(): string | Htmlable
     {
         return __('web-setup.model');

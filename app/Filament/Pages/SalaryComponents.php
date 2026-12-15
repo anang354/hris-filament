@@ -4,6 +4,7 @@ namespace App\Filament\Pages;
 
 use App\Models\SalaryComponent;
 use BackedEnum;
+use BezhanSalleh\FilamentShield\Traits\HasPageShield;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -32,13 +33,7 @@ class SalaryComponents extends Page implements HasForms, HasTable
 {
     protected string $view = 'filament.pages.salary-components';
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentCurrencyDollar;
-    use InteractsWithForms, InteractsWithTable;
-
-    public static function canAccess(): bool
-    {
-        // Cek apakah user memiliki role 'super_admin'
-        return Auth::user()?->hasRole('super_admin') ?? false;
-    }
+    use InteractsWithForms, InteractsWithTable, HasPageShield;
     public function getTitle(): string | Htmlable
     {
         return __('salary-components.model');

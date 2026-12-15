@@ -4,6 +4,7 @@ namespace App\Filament\Pages;
 
 use App\Models\Shift;
 use BackedEnum;
+use BezhanSalleh\FilamentShield\Traits\HasPageShield;
 use Filament\Actions\Action;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\TimePicker;
@@ -25,7 +26,7 @@ use Override;
 class Shifts extends Page implements HasTable, HasForms
 {
     protected string $view = 'filament.pages.shifts';
-    use InteractsWithTable, InteractsWithForms;
+    use InteractsWithTable, InteractsWithForms, HasPageShield;
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedClock;
 
     public function getTitle(): string | Htmlable

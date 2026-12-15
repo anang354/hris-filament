@@ -3,6 +3,7 @@
 namespace App\Filament\Pages;
 
 use BackedEnum;
+use BezhanSalleh\FilamentShield\Traits\HasPageShield;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\RichEditor;
@@ -21,12 +22,7 @@ class ContractSetting extends Page implements HasForms
 {
     protected string $view = 'filament.pages.contract-setting';
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedDocumentText;
-    use InteractsWithForms;
-
-    public static function canAccess(): bool
-    {
-        return Auth::user()?->hasRole(['super_admin', 'hr_recruitment']) ?? false;
-    }
+    use InteractsWithForms, HasPageShield;
     public function getTitle(): string | Htmlable
     {
         return __('contract-setting.model');
