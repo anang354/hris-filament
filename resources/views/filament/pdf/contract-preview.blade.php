@@ -104,7 +104,7 @@
     @endif
     <div class="text-center">
       <h1>{{ $web->company_name }}</h1>
-      <p>Jl. Kerapu No.12, Tj. Sengkuang, Kec. Batu Ampar, Kota Batam, Kepulauan Riau</p>
+      <p>{{ $web->company_address }}</p>
       <p>Telp. {{ $web->company_phone }} | Email : {{ $web->company_email }}</p>
     </div>
   </div>
@@ -139,7 +139,7 @@
         <br>
         <br>
         <p>{{ $signature['position'] }}</p>
-      </td>        
+      </td>
       @endforeach
       <td class="text-center" style="width: 33%">
         <p>Karyawan</p>
